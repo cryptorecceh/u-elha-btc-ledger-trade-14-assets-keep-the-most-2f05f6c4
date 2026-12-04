@@ -37,11 +37,11 @@ whipsaw, so there is no trailing stop, no trend exit and no time stop.
 Entry, all of which must hold on the asset's candle line:
   * at least 32 candles seen for the asset (warmup), and not inside a halt
     and past the per-asset cooldown after a sale;
-  * basket momentum over 8 candles above 1.2%, and at least 2 of the 3
+  * basket momentum over 8 candles above 1.5%, and at least 2 of the 3
     assets with 8-candle momentum above 0.8% (breadth: the move is real,
     not one noisy asset);
   * the asset breaks its 32-candle high (excluding the current close), its
-    8-candle momentum above 1.5%, and its fast EMA (8) above its slow EMA
+    8-candle momentum above 2.0%, and its fast EMA (8) above its slow EMA
     (32) -- unless momentum is very strong, above 2%, which overrides the
     EMA alignment -- and the close above the fast EMA;
   * fewer than 3 positions held, and enough free BTC for the buy after
@@ -72,8 +72,8 @@ DONCHIAN_N = 32                  # breakout window: 32 candles = 8 hours
 MOM_N = 8                        # momentum window: 8 candles = 2 hours
 BREADTH_MIN = 2                  # assets with momentum above BREADTH_MOM
 BREADTH_MOM = 0.008              # 0.8% over 8 candles counts as "rising"
-BASKET_MOM_MIN = 0.012           # basket must be up 1.2% over 8 candles
-ASSET_MOM_MIN = 0.015            # asset must be up 1.5% over 8 candles
+BASKET_MOM_MIN = 0.015           # basket must be up 1.5% over 8 candles
+ASSET_MOM_MIN = 0.020            # asset must be up 2.0% over 8 candles
 STRONG_MOM = 0.020               # 2% momentum overrides the EMA alignment
 BUY_PCT = 33                     # buy 33% of total holdings per asset
 MAX_POS = 3                      # at most one position per asset
